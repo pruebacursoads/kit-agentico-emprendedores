@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kit Agéntico para Emprendedores — Antigravity + Google Flow</title>
+  <meta name="description" content="Guía práctica de Introducción a Modelos Agénticos + 4 Skills profesionales para crear videos, fotos, flyers y carruseles con Antigravity y Google Flow." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121826;
+      --surface-2: #1a2234;
+      --border: #263147;
+      --text: #f3f6fc;
+      --muted: #9aa7bd;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top center, #16213e 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    header {
+      padding: 64px 0 48px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 55%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(79, 70, 229, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 24px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: #222d44;
+    }
+
+    .meta-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    main { padding: 48px 0 80px; }
+
+    section {
+      margin-bottom: 56px;
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    p.lead {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 1.02rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+
+    th, td {
+      padding: 16px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.94rem;
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    th.col-agent { color: var(--green); }
+    th.col-chat { color: var(--red); }
+
+    .callout {
+      margin-top: 20px;
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid var(--accent);
+      color: #e2e8f0;
+      font-size: 0.96rem;
+    }
+
+    /* Cards Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card code {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Steps */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .step-body { flex: 1; }
+    .step-body h3 { font-size: 1.04rem; margin-bottom: 6px; }
+    .step-body p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Copyable Prompt Box */
+    .prompt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .copy-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .copy-btn.copied {
+      color: var(--green);
+      border-color: var(--green);
+      background: rgba(52, 211, 153, 0.12);
+    }
+
+    .prompt-text {
+      background: #0d121f;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      color: #dbeafe;
+      white-space: pre-wrap;
+    }
+
+    /* Rules list */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .rule-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .rule-item strong {
+      display: block;
+      color: var(--amber);
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    .rule-item span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Footer CTA */
+    .footer-cta {
+      text-align: center;
+      padding: 44px 24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.16), rgba(79, 70, 229, 0.18));
+      border: 1px solid rgba(129, 140, 248, 0.35);
+    }
+
+    .footer-cta h2 { margin-bottom: 10px; }
+    .footer-cta p { color: var(--muted); max-width: 560px; margin: 0 auto 24px; }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 44px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="badge">Clase: Introducción a Modelos Agénticos</div>
+      <h1>De Chats Tradicionales a Agentes de IA para Emprendedores</h1>
+      <p class="subtitle">
+        Guía práctica + <strong>4 Skills profesionales</strong> listas para instalar en <strong>Antigravity</strong> y producir videos consistentes, fotos comerciales, flyers y carruseles en <strong>Google Flow</strong> optimizando tus créditos al máximo.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="./Kit-Agentico-Google-Flow-Emprendedores.zip" download>
+          ⬇ Descargar Kit Completo (.ZIP)
+        </a>
+        <a class="btn-secondary" href="#prompts">
+          Ver Prompts Listos ↓
+        </a>
+      </div>
+      <p class="meta-note">Incluye las 4 skills mejoradas (con sus referencias) + esta guía en Markdown · 68 KB</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Chat vs Agente -->
+    <section id="por-que-agentes">
+      <div class="section-tag">01 · El cambio de paradigma</div>
+      <h2>¿Por qué hoy conviene trabajar con Agentes y NO solo con Chats?</h2>
+      <p class="lead">
+        En un chat tradicional la IA solo responde texto y tú haces todo el trabajo manual. Con un <strong>modelo agéntico</strong>, la IA analiza tus archivos, activa la especialidad correcta, opera tus herramientas en el navegador y valida antes de gastar créditos.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tarea</th>
+              <th class="col-chat">Chat tradicional</th>
+              <th class="col-agent">Modelo Agéntico (Antigravity + Skills)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Estrategia y prompts</strong></td>
+              <td>Te da un prompt genérico que muchas veces falla</td>
+              <td>Activa automáticamente la <strong>Skill especialista</strong> (Video, Flyer, Foto o Carrusel) con reglas probadas</td>
+            </tr>
+            <tr>
+              <td><strong>Consistencia visual</strong></td>
+              <td>Cada clip sale con otro fondo, otra ropa y otra cara</td>
+              <td>Crea primero una <strong>foto ancla a 0 créditos</strong> y la reutiliza como ingrediente en todos los clips</td>
+            </tr>
+            <tr>
+              <td><strong>Ejecución en Google Flow</strong></td>
+              <td>Tú copias, pegas, cambias resoluciones y configuras todo a mano</td>
+              <td>El agente <strong>opera Google Flow desde el navegador integrado</strong>, configura 9:16, 360p, x1 y lanza la generación</td>
+            </tr>
+            <tr>
+              <td><strong>Cuidado de créditos</strong></td>
+              <td>Si te equivocas de foto o resolución, pierdes créditos igual</td>
+              <td>Verifica tus fotos, revisa tu saldo y prueba primero en <strong>borrador 360p</strong> antes de gastar en 720p</td>
+            </tr>
+            <tr>
+              <td><strong>Corrección de errores</strong></td>
+              <td>Tienes que adivinar por qué salió mal</td>
+              <td>Diagnostica el fallo (ej. desvío de voz), corrige el prompt y <strong>guarda el aprendizaje</strong> en su skill</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>Idea clave para tu negocio:</strong> Un chat te da <em>ideas</em>; un agente con skills te construye un <strong>sistema repetible de producción de contenido</strong> para vender tus productos o servicios.
+      </div>
+    </section>
+
+    <!-- 2. Las 4 Skills -->
+    <section id="skills">
+      <div class="section-tag">02 · Qué incluye el ZIP</div>
+      <h2>1 Agente + 4 Skills Especialistas (No necesitas crear varios agentes)</h2>
+      <p class="lead">
+        En Antigravity trabajas con <strong>un solo agente principal</strong>. Las Skills son manuales de especialidad que el agente carga bajo demanda según lo que le pidas:
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">🎬</div>
+          <h3>Videos en Google Flow</h3>
+          <code>omni-flash-prompts</code>
+          <p>Prompts estructurados para Omni 1.1 / 1.2 Flash: avatar propio (<code>@me</code>) con tu voz real, tutoriales, antes y después, spots de producto y edición video-a-video.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📸</div>
+          <h3>Fotos Comerciales &amp; Escenarios (0 créditos)</h3>
+          <code>nanobanana2-image-prompts</code>
+          <p>Fotografía de producto, retratos, UGC, cambio de fondo y <strong>fotos ancla a 0 créditos</strong> en Nano Banana 2.1 para alimentar tus videos con consistencia total.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>Flyers y Anuncios Meta Ads</h3>
+          <code>nanobanana2-flyer-prompts</code>
+          <p>Flyers publicitarios, portadas y banners con jerarquía visual, colores HEX exactos y texto en español con tildes y ñ respetadas.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📱</div>
+          <h3>Carruseles Instagram &amp; TikTok</h3>
+          <code>carousel-generator</code>
+          <p>Carruseles multi-slide (5 a 10 slides) con DNA Visual consistente, prompts slide por slide y copy completo listo para publicar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Instalación y conexión a Flow -->
+    <section id="paso-a-paso">
+      <div class="section-tag">03 · Configuración en 2 minutos</div>
+      <h2>Cómo instalar las Skills y conectar tu Agente con Google Flow</h2>
+      <p class="lead">
+        Por seguridad, el agente nunca maneja tus contraseñas. Tú inicias sesión una sola vez en el navegador integrado y él opera el resto.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Descarga e instala el Kit en Antigravity</h3>
+            <p>Descarga el archivo <strong>Kit-Agentico-Google-Flow-Emprendedores.zip</strong>, descomprímelo y copia las 4 carpetas de <code>skills/</code> dentro de <code>.agents/skills/</code> en tu proyecto (o arrastra la carpeta al chat y pídele al agente: <em>"Instala estas 4 skills en mi workspace"</em>).</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Pídele al agente abrir Google Flow</h3>
+            <p>Escribe en Antigravity: <em>"Abre Google Flow (https://flow.google.com) en el navegador integrado para iniciar sesión con mi cuenta."</em></p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Inicia sesión tú mismo y dile "Valida"</h3>
+            <p>Ingresa con tu cuenta de Google en el panel del navegador. Cuando ya veas tus proyectos de Flow, escribe: <em>"Valida mi sesión y revisa cuántos créditos tengo sin generar nada todavía."</em></p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Aplica el Método de Consistencia a 0 Créditos</h3>
+            <p>Pídele generar primero <strong>1 Foto Ancla en Nano Banana 2.1 (0 créditos)</strong> con el vendedor/avatar y el escenario de tu negocio. Luego arrastra tus fotos reales de producto o servicio al lienzo de Flow y genera borradores de video en <strong>360p (x1)</strong> combinando la Foto Ancla + tus fotos reales. Escala a <strong>720p</strong> solo los clips aprobados.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Prompts listos -->
+    <section id="prompts">
+      <div class="section-tag">04 · Listos para usar</div>
+      <h2>5 Prompts Maestros para tus Productos o Servicios</h2>
+      <p class="lead">
+        Copia cualquiera de estos prompts, reemplaza lo que está entre corchetes <code>[ ]</code> y pégalo directamente en tu agente de Antigravity.
+      </p>
+
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <div class="prompt-title">1. Video "Antes y Después" de Servicio (20 s en 2 clips consistentes)</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copiar prompt</button>
+        </div>
+        <div class="prompt-text">Quiero crear un video de 20 segundos (2 clips de 10 s en 9:16) para promocionar mi servicio de [tu servicio, ej. estética / peluquería / detallado de autos / remodelación]. Primero genera una foto ancla a 0 créditos en Nano Banana 2.1 del especialista y el local que combine con mis fotos reales. Luego genera los 2 borradores en 360p (x1) usando esa foto ancla + mi foto del antes en el Clip 1 y mi foto del después en el Clip 2. Quiero español latino neutro, tono cercano y sin música ni subtítulos para editarlo después.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <div class="prompt-title">2. Video de Producto Físico con tu Avatar (@me)</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copiar prompt</button>
+        </div>
+        <div class="prompt-text">Usa mi avatar @me en Google Flow para presentar mi producto [nombre del producto y beneficio principal] en un video vertical de 10 segundos. Primero crea una foto ancla a 0 créditos de @me vestido como asesor de mi marca en un escenario limpio, y luego genera el borrador en 360p (x1) asegurándote de que @me hable directo a cámara desde el primer segundo con su propia voz en español latino neutro (24 a 28 palabras máximo).</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <div class="prompt-title">3. Fotografía Comercial de Producto a 0 Créditos</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copiar prompt</button>
+        </div>
+        <div class="prompt-text">Analiza esta foto de mi producto y créame 2 propuestas de foto comercial profesional en Google Flow (Nano Banana 2.1, 0 créditos) para mi tienda online e Instagram: una con iluminación de estudio premium y otra en contexto lifestyle real. Mantén mi producto exactamente igual.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <div class="prompt-title">4. Flyer Publicitario para Meta Ads</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copiar prompt</button>
+        </div>
+        <div class="prompt-text">Necesito un flyer vertical (3:4 en Flow o 4:5) para anunciar [tu oferta, fecha o lanzamiento] dirigido a [tu cliente ideal]. Aquí está mi logo / foto de producto. Analízalo primero, propón la dirección visual y luego genérame el prompt listo para Nano Banana 2.1 con texto en español exacto.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <div class="prompt-title">5. Carrusel Educativo de 8 Slides para Instagram</div>
+          <button class="copy-btn" onclick="copyPrompt(this)">Copiar prompt</button>
+        </div>
+        <div class="prompt-text">Quiero un carrusel de 8 slides sobre [tema que resuelve un dolor de tu cliente] para [tu cliente ideal]. Propón primero el DNA Visual de mi marca para aprobarlo y luego entrégame los prompts slide por slide listos para generar a 0 créditos en Google Flow, más el copy para publicar.</div>
+      </div>
+    </section>
+
+    <!-- 5. Reglas de oro -->
+    <section id="reglas">
+      <div class="section-tag">05 · Optimización real</div>
+      <h2>Reglas de Oro para No Quemar Créditos</h2>
+      <div class="rules-grid">
+        <div class="rule-item">
+          <strong>Siempre verifica x1</strong>
+          <span>Asegúrate de que Cantidad de resultados esté en <code>x1</code>. Si queda en <code>x2</code> o <code>x4</code>, multiplica tu gasto innecesariamente.</span>
+        </div>
+        <div class="rule-item">
+          <strong>Primero 360p, luego 720p</strong>
+          <span>720p cuesta exactamente el triple que 360p (ej. 15 vs. 7 créditos en Omni 1.1; 30 vs. 10 en Omni 1.2). Valida siempre en 360p primero.</span>
+        </div>
+        <div class="rule-item">
+          <strong>Guiones medidos (24–28 palabras)</strong>
+          <span>Para 10 segundos en español con energía usa entre 24 y 28 palabras. Más texto hace que la voz se acelere o se corte.</span>
+        </div>
+        <div class="rule-item">
+          <strong>Bloqueo de voz de @me</strong>
+          <span>Haz que <code>@me</code> aparezca hablando directo a cámara desde el segundo 1 y adjunta <code>Yo · Avatar</code> como ingrediente para evitar que cambie la voz.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Download CTA -->
+    <section class="footer-cta">
+      <h2>Descarga el Kit Completo y Pruébalo Hoy</h2>
+      <p>Descomprime el archivo, instala las 4 skills en Antigravity y pasa de chatear con la IA a producir contenido real con agentes.</p>
+      <a class="btn-primary" href="./Kit-Agentico-Google-Flow-Emprendedores.zip" download>
+        ⬇ Descargar Kit-Agentico-Google-Flow-Emprendedores.zip
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    Clase de Introducción a Modelos Agénticos · Antigravity + Google Flow
+  </footer>
+
+  <script>
+    function copyPrompt(btn) {
+      const text = btn.closest('.prompt-card').querySelector('.prompt-text').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = '✓ Copiado';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = original;
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
